@@ -1,0 +1,254 @@
+/* ===== App.css ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #0f0f0f;
+  --surface:   #1a1a1a;
+  --border:    #2e2e2e;
+  --accent:    #c8f135;
+  --accent-dim:#9ab82a;
+  --text:      #f0f0f0;
+  --muted:     #666;
+  --danger:    #ff4d4d;
+  --radius:    12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 16px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ===== TITLE ===== */
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--accent);
+  margin-bottom: 32px;
+  line-height: 1;
+}
+
+/* ===== FORM (Input.css ichiga ham qo'yish mumkin) ===== */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+form input {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+form input::placeholder {
+  color: var(--muted);
+}
+
+form input:focus {
+  border-color: var(--accent);
+}
+
+form button {
+  background: var(--accent);
+  color: #0f0f0f;
+  border: none;
+  border-radius: var(--radius);
+  width: 50px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+form button:hover  { background: var(--accent-dim); }
+form button:active { transform: scale(0.94); }
+
+/* ===== LIST ===== */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== TODO ITEM ===== */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color 0.2s, transform 0.15s;
+  animation: slideIn 0.25s ease;
+}
+
+.todo-item:hover {
+  border-color: #3e3e3e;
+  transform: translateX(4px);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TODO TEXT ===== */
+.todo-text {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.todo-item:has(.check-btn[data-done="true"]) .todo-text {
+  color: var(--muted);
+}
+
+/* ===== CHECK BUTTON (Check.css ichiga ham qo'yish mumkin) ===== */
+.check-btn {
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.check-btn.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f0f0f;
+}
+
+/* ===== ACTION ICONS ===== */
+.action-icons {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.todo-item .action-icons {
+  opacity: 1;
+}
+
+/* ===== ICON BUTTONS ===== */
+.icon {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Edit icon (Edit.css ichiga ham qo'yish mumkin) */
+.edit-icon {
+  border-color: #4fc3f7;
+  background: rgba(79, 195, 247, 0.1);
+  transform: scale(1.1);
+}
+
+/* Delete icon (Delete.css ichiga ham qo'yish mumkin) */
+.delete-icon{
+  border-color: var(--danger);
+  background: rgba(255, 77, 77, 0.1);
+  transform: scale(1.1);
+}
+
+/* ===== EDIT INPUT (Edit.css ichiga ham qo'yish mumkin) ===== */
+.edit-container {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.edit-container input {
+  flex: 1;
+  background: #0f0f0f;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.edit-container button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  color: #0f0f0f;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .edit-container button:hover {
+  background: var(--accent-dim);
+} */
+
+/* ===== BO'SH HOLAT ===== */
+ul:empty::after {
+  content: "Hech qanday vazifa yo'q 🎉";
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 32px 0;
+  font-family: 'DM Mono', monospace;
+}
